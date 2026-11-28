@@ -135,12 +135,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .bar{display:none}
 @media (max-width:900px){
  body{font-size:16px}.wrap{width:calc(100% - 36px)}
- nav ul{display:none}nav .in{height:64px}.logo{font-size:30px}nav .btn{min-height:42px;padding:0 20px}
+ nav{background:rgba(13,10,8,.55);backdrop-filter:blur(10px)}nav ul{display:none}nav .in{height:64px}.logo{font-size:30px}nav .btn{min-height:42px;padding:0 20px}
  .hero{padding:96px 0 90px;align-items:flex-end}
- .hero .wrap{grid-template-columns:1fr}
- .cols{position:absolute;inset:0;z-index:-1;height:auto;transform:none;opacity:.24;grid-template-columns:1fr 1fr;gap:8px}.cols .c3{display:none}
+ .hero .wrap{grid-template-columns:1fr;position:static}.hero .wrap>div:first-child{position:relative;z-index:3}
+ .cols{position:absolute;inset:0 0 auto 0;z-index:-1;height:58%;overflow:hidden;margin:0;transform:none;opacity:.9;-webkit-mask-image:linear-gradient(#000 45%,transparent 100%);mask-image:linear-gradient(#000 45%,transparent 100%);grid-template-columns:1fr 1fr;gap:8px}.cols .c3{display:none}
  .hero h1{font-size:clamp(52px,16vw,84px)}
- .hero .big{font-size:44vw;bottom:0}.hero:after{content:'';position:absolute;inset:auto 0 0 0;height:70%;z-index:1;background:linear-gradient(transparent,var(--ink) 85%);pointer-events:none}
+ .hero .big{font-size:44vw;bottom:0}.hero:after{content:'';position:absolute;inset:auto 0 0 0;height:78%;z-index:1;background:linear-gradient(transparent,var(--ink) 62%);pointer-events:none}
  .scrollhint{display:none}
  .ribbon .tk{font-size:22px;gap:30px}.ribbon .tk span{gap:30px}
  .dishes{padding-top:84px}.track{gap:14px;padding-bottom:84px}
@@ -339,7 +339,7 @@ show(0);
   .from('.hero .big',{y:80,opacity:0,duration:1.4,ease:'power3.out'},'-=1.2');
  // hero parallax
  document.querySelectorAll('.cols img').forEach(im=>gsap.to(im,{y:+im.dataset.p,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}}));
- gsap.to('.hero .wrap',{y:-60,opacity:.2,ease:'none',scrollTrigger:{trigger:'.hero',start:'30% top',end:'bottom top',scrub:true}});
+ if(innerWidth>900) gsap.to('.hero .wrap',{y:-60,opacity:.2,ease:'none',scrollTrigger:{trigger:'.hero',start:'30% top',end:'bottom top',scrub:true}});
  // ribbon
  gsap.to('#tk',{xPercent:50,ease:'none',duration:26,repeat:-1});
  // headings
